@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niraj Milk & Milk Products – Kasarshirambe, Karad</title>
+<meta name="description" content="Pure farm-fresh cow and buffalo milk delivered to your door every morning before 7 AM. Niraj Milk & Milk Products, Kasarshirambe, Karad, Satara, Maharashtra – since 2000.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#FDF8F0;--white:#FFFFFF;--green:#2D5A27;--green-light:#4A8C42;
+  --green-pale:#EEF5EC;--gold:#C9973A;--gold-light:#F5E6C8;
+  --text:#1A1A1A;--text-muted:#666;--border:#E8E0D0;
+  --danger:#C0392B;--danger-light:#FDECEA;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.6}
+h1,h2,h3,h4{font-family:'Playfair Display',serif}
+
+/* LANG TOGGLE */
+.lang-en .mr{display:none}
+.lang-mr .en{display:none}
+body{transition:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(253,248,240,0.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 5%}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-mark svg{width:20px;height:20px;fill:white}
+.logo-text{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--green);line-height:1.1}
+.logo-sub{font-size:10px;color:var(--gold);font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:0.05em;text-transform:uppercase}
+.nav-links{display:flex;gap:24px;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;font-size:13px;color:var(--text-muted);font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--green)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-btn{background:var(--green-pale);color:var(--green);border:1px solid rgba(45,90,39,0.2);padding:6px 14px;border-radius:16px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.lang-btn:hover{background:var(--green);color:white}
+.nav-portal{background:transparent;color:var(--green);border:1.5px solid var(--green);padding:7px 16px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;transition:all 0.2s}
+.nav-portal:hover{background:var(--green-pale)}
+.nav-cta{background:var(--green);color:white;border:none;padding:8px 18px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;text-decoration:none;display:inline-block}
+.nav-cta:hover{background:var(--green-light)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:100px 5% 60px;gap:60px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-light);color:var(--gold);padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;margin-bottom:24px;letter-spacing:0.03em}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%}
+.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.1;color:var(--text);margin-bottom:20px}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:16px;color:var(--text-muted);margin-bottom:32px;max-width:440px;line-height:1.7}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+.btn-primary{background:var(--green);color:white;padding:13px 28px;border-radius:24px;border:none;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--green-light);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--green);padding:13px 28px;border-radius:24px;border:1.5px solid var(--green);font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-block}
+.btn-outline:hover{background:var(--green-pale)}
+.hero-stats{display:flex;gap:32px}
+.stat-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--green)}
+.stat-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-top:2px}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.hero-circle{width:400px;height:400px;background:var(--green-pale);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero-circle-inner{width:320px;height:320px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--border)}
+.float-badge{position:absolute;background:white;border:1px solid var(--border);border-radius:12px;padding:10px 14px;font-size:12px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+.float-badge.top-left{top:40px;left:-10px}
+.float-badge.bottom-right{bottom:40px;right:-10px}
+
+/* SECTIONS */
+section{padding:80px 5%}
+.section-tag{font-size:11px;font-weight:500;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:clamp(26px,3.5vw,38px);color:var(--text);margin-bottom:16px}
+.section-sub{font-size:15px;color:var(--text-muted);line-height:1.7}
+.text-center{text-align:center}
+.mx-auto{margin-left:auto;margin-right:auto}
+.section-header{margin-bottom:48px}
+
+/* PRODUCTS */
+.products-bg{background:white}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.product-card{background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:24px 18px;text-align:center;transition:all 0.25s;cursor:pointer;position:relative;overflow:hidden}
+.product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--green);transform:scaleX(0);transition:transform 0.3s}
+.product-card:hover::before{transform:scaleX(1)}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(45,90,39,0.12)}
+.product-icon{width:60px;height:60px;background:var(--green-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:26px}
+.product-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--text);margin-bottom:6px}
+.product-desc{font-size:12px;color:var(--text-muted);line-height:1.5}
+.product-tag{display:inline-block;margin-top:10px;background:var(--gold-light);color:var(--gold);font-size:10px;padding:3px 10px;border-radius:10px;font-weight:500}
+
+/* DELIVERY */
+.delivery-bg{background:var(--green);color:white}
+.delivery-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.delivery-feat{display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:18px;margin-bottom:14px}
+.feat-icon{width:42px;height:42px;background:rgba(255,255,255,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.feat-title{font-weight:500;font-size:14px;color:white;margin-bottom:3px}
+.feat-desc{font-size:12px;color:rgba(255,255,255,0.7);line-height:1.5}
+.sub-card-white{background:white;border-radius:20px;padding:28px;color:var(--text)}
+.sub-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-muted);margin-bottom:10px}
+.sub-item::before{content:'✓';width:18px;height:18px;background:var(--green-pale);color:var(--green);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.gift-box{background:var(--gold-light);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin:16px 0}
+.gift-text{font-size:13px;color:var(--gold);font-weight:500}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.why-card{background:white;border:1px solid var(--border);border-radius:16px;padding:24px}
+.why-num{font-family:'Playfair Display',serif;font-size:38px;color:var(--border);font-weight:700;line-height:1;margin-bottom:10px}
+.why-title{font-family:'Playfair Display',serif;font-size:17px;color:var(--text);margin-bottom:7px}
+.why-desc{font-size:13px;color:var(--text-muted);line-height:1.6}
+
+/* QUALITY LIVE */
+.quality-bg{background:#0F1E0D;color:white}
+.quality-bg .section-tag{color:#4ADE80}
+.quality-bg .section-title{color:white}
+.quality-bg .section-sub{color:rgba(255,255,255,0.6)}
+.quality-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.q-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:20px;text-align:center}
+.q-val{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:#4ADE80;margin:8px 0 4px}
+.q-label{font-size:12px;color:rgba(255,255,255,0.5)}
+.q-badge{display:inline-block;background:rgba(74,222,128,0.15);color:#4ADE80;font-size:11px;padding:3px 10px;border-radius:8px;margin-top:6px}
+
+/* SOCIAL */
+.social-bg{background:var(--green-pale)}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.social-card{background:white;border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;gap:14px}
+.s-icon{font-size:26px;width:48px;height:48px;background:var(--cream);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.s-title{font-weight:600;font-size:14px;color:var(--text);margin-bottom:4px}
+.s-desc{font-size:12px;color:var(--text-muted);line-height:1.5}
+
+/* FARMER */
+.farmer-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.farmer-imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.farmer-img{border-radius:16px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:48px}
+.fp-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+.fp-dot{width:9px;height:9px;background:var(--green);border-radius:50%;margin-top:6px;flex-shrink:0}
+
+/* BRANCHES */
+.branch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.branch-card{background:white;border:1px solid var(--border);border-radius:16px;padding:22px}
+.branch-dot{width:9px;height:9px;background:var(--green);border-radius:50%}
+
+/* COMPLAINTS */
+.c-form{background:var(--cream);border:1px solid var(--border);border-radius:20px;padding:28px;max-width:560px}
+.form-group{margin-bottom:14px}
+.form-label{font-size:11px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:5px}
+.form-input{width:100%;background:white;border:1px solid var(--border);border-radius:10px;padding:10px 13px;font-size:14px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s}
+.form-input:focus{border-color:var(--green)}
+.form-select{width:100%;appearance:none;background:white;border:1px solid var(--border);border-radius:10px;padding:10px 13px;font-size:14px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none}
+.form-textarea{width:100%;background:white;border:1px solid var(--border);border-radius:10px;padding:10px 13px;font-size:14px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;resize:vertical;min-height:85px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* REGISTER */
+.register-bg{background:var(--green)}
+.register-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.register-card{background:white;border-radius:20px;padding:28px}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:white;border:1.5px solid var(--border);border-radius:12px;padding:12px;font-size:14px;font-weight:500;color:var(--text);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;margin-bottom:16px;text-decoration:none}
+.google-btn:hover{border-color:var(--green);background:var(--green-pale)}
+.divider{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.div-line{flex:1;height:1px;background:var(--border)}
+.div-text{font-size:11px;color:var(--text-muted)}
+
+/* FOOTER */
+footer{background:#1A2E18;color:white;padding:56px 5% 28px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:44px}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,0.55);margin-top:12px;line-height:1.7;max-width:250px}
+.footer-col h4{font-family:'Playfair Display',serif;font-size:15px;margin-bottom:14px;color:white}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:9px}
+.footer-col ul li a{text-decoration:none;font-size:13px;color:rgba(255,255,255,0.55);transition:color 0.2s}
+.footer-col ul li a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:22px;display:flex;align-items:center;justify-content:space-between}
+.footer-bottom p{font-size:12px;color:rgba(255,255,255,0.35)}
+.since-badge{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:4px 12px;font-size:11px;color:rgba(255,255,255,0.45)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--green);color:white;padding:12px 20px;border-radius:12px;font-size:14px;z-index:9999;transform:translateY(60px);opacity:0;transition:all 0.3s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero>*{animation:fadeUp 0.6s ease both}
+.hero>*:nth-child(1){animation-delay:0.1s}
+.hero>*:nth-child(2){animation-delay:0.3s}
+</style>
+</head>
+<body class="lang-en">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2C8 2 5 5 5 9c0 2.5 1 4.5 3 6v5a2 2 0 002 2h4a2 2 0 002-2v-5c2-1.5 3-3.5 3-6 0-4-3-7-7-7zm0 2c2.8 0 5 2.2 5 5 0 1.8-.8 3.3-2 4.3V20h-6v-6.7C7.8 12.3 7 10.8 7 9c0-2.8 2.2-5 5-5z"/></svg></div>
+      <div><div class="logo-text">Niraj Milk</div><div class="logo-sub">& Milk Products</div></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#products"><span class="en">Products</span><span class="mr">उत्पादने</span></a></li>
+      <li><a href="#delivery"><span class="en">Delivery</span><span class="mr">वितरण</span></a></li>
+      <li><a href="#quality"><span class="en">Quality</span><span class="mr">गुणवत्ता</span></a></li>
+      <li><a href="#about"><span class="en">About</span><span class="mr">आमच्याबद्दल</span></a></li>
+      <li><a href="#branches"><span class="en">Branches</span><span class="mr">शाखा</span></a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">मराठी</button>
+      <a href="customer-portal.html" class="nav-portal"><span class="en">My Account</span><span class="mr">माझे खाते</span></a>
+      <a href="customer-portal.html" class="nav-cta"><span class="en">Subscribe Now</span><span class="mr">आत्ता सदस्य व्हा</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="hero-badge"><span class="en">Est. 2000 · Kasarshirambe, Karad, Satara</span><span class="mr">स्था. २००० · कसारशिरांबे, कराड, सातारा</span></div>
+    <h1><span class="en">Pure Milk,<br><span style="color:var(--green)">Delivered Fresh</span><br>Every Morning</span><span class="mr">शुद्ध दूध,<br><span style="color:var(--green)">दररोज सकाळी</span><br>घरपोच ताजे</span></h1>
+    <p class="en">From our family-run collection center to your doorstep — farm-fresh cow & buffalo milk and dairy products, delivered before 7 AM daily to subscribers across Karad.</p>
+    <p class="mr">आमच्या कुटुंबाच्या संकलन केंद्रातून थेट तुमच्या दारापर्यंत — ताजे गाय व म्हशीचे दूध, दररोज सकाळी ७ वाजण्यापूर्वी.</p>
+    <div class="hero-actions">
+      <a href="customer-portal.html" class="btn-primary"><span class="en">Start Monthly Subscription</span><span class="mr">मासिक सदस्यता सुरू करा</span></a>
+      <a href="#products" class="btn-outline"><span class="en">Explore Products</span><span class="mr">उत्पादने पाहा</span></a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">25+</div><div class="stat-label"><span class="en">Years of Trust</span><span class="mr">वर्षांचा विश्वास</span></div></div>
+      <div><div class="stat-num">500+</div><div class="stat-label"><span class="en">Happy Families</span><span class="mr">खूश कुटुंबे</span></div></div>
+      <div><div class="stat-num">50+</div><div class="stat-label"><span class="en">Farmer Partners</span><span class="mr">शेतकरी भागीदार</span></div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-circle">
+      <div class="hero-circle-inner">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <rect x="36" y="38" width="48" height="58" rx="8" fill="#2D5A27"/>
+          <rect x="40" y="30" width="40" height="14" rx="4" fill="#4A8C42"/>
+          <rect x="44" y="24" width="32" height="10" rx="3" fill="#2D5A27"/>
+          <rect x="42" y="50" width="36" height="3" rx="1.5" fill="rgba(255,255,255,0.3)"/>
+          <rect x="42" y="58" width="36" height="3" rx="1.5" fill="rgba(255,255,255,0.3)"/>
+          <text x="60" y="80" text-anchor="middle" fill="white" font-size="8" font-family="DM Sans,sans-serif" font-weight="500">NIRAJ MILK</text>
+          <text x="60" y="90" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="6.5" font-family="DM Sans,sans-serif">Cow Milk 1000ml</text>
+        </svg>
+      </div>
+    </div>
+    <div class="float-badge top-left">🌅 <span class="en">Delivered before 7 AM</span><span class="mr">७ वाजण्यापूर्वी वितरण</span></div>
+    <div class="float-badge bottom-right">🎁 <span class="en">Festival gifts for subscribers</span><span class="mr">सणाच्या भेटी</span></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products-bg">
+  <div class="section-header text-center">
+    <div class="section-tag"><span class="en">Our Products</span><span class="mr">आमची उत्पादने</span></div>
+    <h2 class="section-title"><span class="en">Pure & Fresh Dairy Range</span><span class="mr">शुद्ध व ताजी डेअरी उत्पादने</span></h2>
+    <p class="section-sub mx-auto" style="max-width:520px"><span class="en">Every product is made from milk collected directly from local farmers in Kasarshirambe and surrounding villages.</span><span class="mr">प्रत्येक उत्पादन कसारशिरांबे आणि जवळच्या गावांतील शेतकऱ्यांकडून थेट गोळा केलेल्या दुधापासून बनवले जाते.</span></p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card"><div class="product-icon">🐄</div><div class="product-name"><span class="en">Cow Milk</span><span class="mr">गाईचे दूध</span></div><div class="product-desc"><span class="en">Farm-fresh A2 cow milk in sealed pouches</span><span class="mr">शिक्क्यांच्या पाउचमध्ये ताजे गाईचे दूध</span></div><div class="product-tag"><span class="en">500ml & 1000ml Pouch</span><span class="mr">५०० व १००० मिली पाउच</span></div></div>
+    <div class="product-card"><div class="product-icon">🐃</div><div class="product-name"><span class="en">Buffalo Milk</span><span class="mr">म्हशीचे दूध</span></div><div class="product-desc"><span class="en">Rich, creamy buffalo milk with high fat content</span><span class="mr">उच्च चरबी असलेले समृद्ध म्हशीचे दूध</span></div><div class="product-tag"><span class="en">500ml & 1000ml Pouch</span><span class="mr">५०० व १००० मिली पाउच</span></div></div>
+    <div class="product-card"><div class="product-icon">🥛</div><div class="product-name"><span class="en">Dahi</span><span class="mr">दही</span></div><div class="product-desc"><span class="en">Thick, naturally set curd with live cultures</span><span class="mr">नैसर्गिकरित्या जमवलेले घट्ट दही</span></div><div class="product-tag"><span class="en">Daily Fresh</span><span class="mr">रोज ताजे</span></div></div>
+    <div class="product-card"><div class="product-icon">🧀</div><div class="product-name"><span class="en">Paneer</span><span class="mr">पनीर</span></div><div class="product-desc"><span class="en">Soft, fresh cottage cheese made every morning</span><span class="mr">दररोज सकाळी बनवलेले मऊ पनीर</span></div><div class="product-tag"><span class="en">Subscriber Gift 🎁</span><span class="mr">सदस्य भेट 🎁</span></div></div>
+    <div class="product-card"><div class="product-icon">🍮</div><div class="product-name"><span class="en">Shrikhand</span><span class="mr">श्रीखंड</span></div><div class="product-desc"><span class="en">Traditional Maharashtrian shrikhand from hung curd</span><span class="mr">लटकवलेल्या दह्यापासून बनवलेले श्रीखंड</span></div><div class="product-tag"><span class="en">Subscriber Gift 🎁</span><span class="mr">सदस्य भेट 🎁</span></div></div>
+    <div class="product-card"><div class="product-icon">💧</div><div class="product-name"><span class="en">Butter Milk</span><span class="mr">ताक</span></div><div class="product-desc"><span class="en">Refreshing chaas with a pinch of spices</span><span class="mr">मसाल्यांसह ताजे ताक</span></div><div class="product-tag"><span class="en">Daily Fresh</span><span class="mr">रोज ताजे</span></div></div>
+    <div class="product-card"><div class="product-icon">🧈</div><div class="product-name"><span class="en">Ghee</span><span class="mr">तूप</span></div><div class="product-desc"><span class="en">Pure desi ghee made by traditional bilona method</span><span class="mr">पारंपारिक बिलोना पद्धतीने बनवलेले शुद्ध देशी तूप</span></div><div class="product-tag"><span class="en">Premium</span><span class="mr">प्रीमियम</span></div></div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section id="delivery" class="delivery-bg">
+  <div class="delivery-grid">
+    <div>
+      <div class="section-tag"><span class="en">Our Delivery System</span><span class="mr">आमची वितरण पद्धत</span></div>
+      <h2 class="section-title" style="color:white"><span class="en">Morning Freshness,<br>Right at Your Door</span><span class="mr">सकाळची ताजेपणा,<br>थेट तुमच्या दारी</span></h2>
+      <p style="font-size:15px;color:rgba(255,255,255,0.75);margin-bottom:28px;line-height:1.7"><span class="en">Our subscription delivery ensures you never run out of fresh milk. Subscribers get thermal bags, waste collection, and festival gifts.</span><span class="mr">सदस्यांना थर्मल बॅग, कचरा संकलन आणि सणाच्या भेटी मिळतात.</span></p>
+      <div class="delivery-feat"><div class="feat-icon">🌅</div><div><div class="feat-title"><span class="en">Before 7 AM Delivery</span><span class="mr">७ वाजण्यापूर्वी वितरण</span></div><div class="feat-desc"><span class="en">Your milk is at your door before you wake up — every morning</span><span class="mr">तुम्ही उठण्यापूर्वी दूध दारी असते</span></div></div></div>
+      <div class="delivery-feat"><div class="feat-icon">🛍️</div><div><div class="feat-title"><span class="en">Branded Thermal Bags</span><span class="mr">ब्रँडेड थर्मल बॅग</span></div><div class="feat-desc"><span class="en">Niraj-branded insulated bags hang on your door, keeping milk fresh</span><span class="mr">निराज ब्रँडच्या इन्सुलेटेड बॅग दारावर लटकवल्या जातात</span></div></div></div>
+      <div class="delivery-feat"><div class="feat-icon">♻️</div><div><div class="feat-title"><span class="en">Zero-Waste Collection</span><span class="mr">शून्य-कचरा संकलन</span></div><div class="feat-desc"><span class="en">Empty pouches collected by our delivery team and recycled responsibly</span><span class="mr">रिकामे पाउच आमच्या टीमद्वारे गोळा करून पुनर्वापर केले जातात</span></div></div></div>
+    </div>
+    <div class="sub-card-white">
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:var(--green);margin-bottom:6px"><span class="en">Monthly Subscription</span><span class="mr">मासिक सदस्यता</span></h3>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:18px"><span class="en">Best value for daily doorstep delivery</span><span class="mr">दैनंदिन घरपोच वितरणासाठी सर्वोत्तम</span></p>
+      <div class="sub-item"><span class="en">Daily doorstep delivery before 7 AM</span><span class="mr">दररोज ७ वाजण्यापूर्वी घरपोच</span></div>
+      <div class="sub-item"><span class="en">Choose cow, buffalo milk or both</span><span class="mr">गाय, म्हैस किंवा दोन्ही निवडा</span></div>
+      <div class="sub-item"><span class="en">500ml or 1000ml pouch size options</span><span class="mr">५०० मिली किंवा १००० मिली पाउच</span></div>
+      <div class="sub-item"><span class="en">Free Niraj-branded thermal door bag</span><span class="mr">मोफत निराज थर्मल दार बॅग</span></div>
+      <div class="sub-item"><span class="en">Waste pouch collection service included</span><span class="mr">रिकाम्या पाउच संकलन सेवा समाविष्ट</span></div>
+      <div class="sub-item"><span class="en">Online portal for delivery records & bills</span><span class="mr">वितरण नोंदी व बिलांसाठी ऑनलाइन पोर्टल</span></div>
+      <div class="gift-box">🎁 <div class="gift-text"><span class="en">Free Shrikhand or Paneer on all major Hindu festivals!</span><span class="mr">सर्व प्रमुख हिंदू सणांवर मोफत श्रीखंड किंवा पनीर!</span></div></div>
+      <a href="customer-portal.html" class="btn-primary" style="width:100%;text-align:center;display:block"><span class="en">Subscribe Now</span><span class="mr">आत्ता सदस्य व्हा</span></a>
+      <p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:10px"><span class="en">Single purchases available at our nearby stores</span><span class="mr">एकल खरेदी जवळच्या दुकानातून उपलब्ध</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="about">
+  <div class="section-header text-center">
+    <div class="section-tag"><span class="en">Why Choose Us</span><span class="mr">आम्हालाच का निवडा</span></div>
+    <h2 class="section-title"><span class="en">Why Niraj Milk is Different</span><span class="mr">निराज दूध का वेगळे आहे</span></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-num">01</div><div class="why-title"><span class="en">Direct from Farmers</span><span class="mr">शेतकऱ्यांकडून थेट</span></div><div class="why-desc"><span class="en">We collect milk directly from small farmers in Kasarshirambe — no middlemen, pure freshness from source to home.</span><span class="mr">कसारशिरांबेतील शेतकऱ्यांकडून थेट दूध गोळा केले जाते — कोणताही मध्यस्थ नाही.</span></div></div>
+    <div class="why-card"><div class="why-num">02</div><div class="why-title"><span class="en">Quality Tested Daily</span><span class="mr">रोज गुणवत्ता तपासणी</span></div><div class="why-desc"><span class="en">Every batch is tested for fat %, SNF, and freshness before packaging. Live quality dashboard visible to all.</span><span class="mr">प्रत्येक बॅचची पॅकेजिंगपूर्वी चरबी टक्केवारी, SNF आणि ताजेपणाची तपासणी होते.</span></div></div>
+    <div class="why-card"><div class="why-num">03</div><div class="why-title"><span class="en">No Adulteration Pledge</span><span class="mr">भेसळ नाही प्रतिज्ञा</span></div><div class="why-desc"><span class="en">Since 2000, we have maintained a strict no-adulteration promise. Our transparent process speaks for itself.</span><span class="mr">२००० पासून आम्ही कठोर भेसळमुक्त वचन पाळत आहोत.</span></div></div>
+    <div class="why-card"><div class="why-num">04</div><div class="why-title"><span class="en">Sustainable Packaging</span><span class="mr">शाश्वत पॅकेजिंग</span></div><div class="why-desc"><span class="en">Pouch packaging uses 80% less plastic than bottles. Our waste collection ensures responsible recycling.</span><span class="mr">पाउच पॅकेजिंगमध्ये बाटल्यांपेक्षा ८०% कमी प्लास्टिक वापरले जाते.</span></div></div>
+    <div class="why-card"><div class="why-num">05</div><div class="why-title"><span class="en">Empowering Farmers</span><span class="mr">शेतकऱ्यांचे सक्षमीकरण</span></div><div class="why-desc"><span class="en">We pay farmers above market rate and on time — helping small dairy farmers in Karad taluka build sustainable lives.</span><span class="mr">आम्ही शेतकऱ्यांना बाजारभावापेक्षा जास्त आणि वेळेवर पैसे देतो.</span></div></div>
+    <div class="why-card"><div class="why-num">06</div><div class="why-title"><span class="en">Family Business, Real Trust</span><span class="mr">कौटुंबिक व्यवसाय, खरा विश्वास</span></div><div class="why-desc"><span class="en">We are not a corporation — we are a family from Kasarshirambe with 25+ years of honest dairy practice.</span><span class="mr">आम्ही कॉर्पोरेट नाही — कसारशिरांबेचे एक कुटुंब आहोत, २५+ वर्षांच्या प्रामाणिक दुग्ध व्यवसायासह.</span></div></div>
+  </div>
+</section>
+
+<!-- QUALITY -->
+<section id="quality" class="quality-bg">
+  <div class="section-header text-center">
+    <div class="section-tag"><span class="en">Live Quality Data</span><span class="mr">थेट गुणवत्ता डेटा</span></div>
+    <h2 class="section-title"><span class="en">Today's Milk Quality Reading</span><span class="mr">आजचे दूध गुणवत्ता मोजमाप</span></h2>
+    <p class="section-sub mx-auto" style="max-width:480px"><span class="en">We publish our daily quality test results publicly so you always know what you're drinking.</span><span class="mr">आम्ही दररोजचे गुणवत्ता चाचणी परिणाम सार्वजनिकरित्या प्रकाशित करतो.</span></p>
+  </div>
+  <div class="quality-grid">
+    <div class="q-card"><div class="q-label"><span class="en">Cow Milk Fat</span><span class="mr">गाईच्या दुधातील चरबी</span></div><div class="q-val">3.8%</div><div class="q-badge"><span class="en">Excellent ✓</span><span class="mr">उत्कृष्ट ✓</span></div></div>
+    <div class="q-card"><div class="q-label"><span class="en">Cow Milk SNF</span><span class="mr">गाईचे SNF</span></div><div class="q-val">8.4%</div><div class="q-badge"><span class="en">Pass ✓</span><span class="mr">उत्तीर्ण ✓</span></div></div>
+    <div class="q-card"><div class="q-label"><span class="en">Buffalo Milk Fat</span><span class="mr">म्हशीच्या दुधातील चरबी</span></div><div class="q-val">7.2%</div><div class="q-badge"><span class="en">Excellent ✓</span><span class="mr">उत्कृष्ट ✓</span></div></div>
+    <div class="q-card"><div class="q-label"><span class="en">Adulteration Tests</span><span class="mr">भेसळ चाचण्या</span></div><div class="q-val" style="font-size:22px;margin-top:10px">All Clear</div><div class="q-badge"><span class="en">6/6 Pass ✓</span><span class="mr">६/६ उत्तीर्ण ✓</span></div></div>
+  </div>
+  <div style="text-align:center">
+    <a href="quality-dashboard.html" class="btn-primary" style="background:rgba(74,222,128,0.2);color:#4ADE80;border:1px solid rgba(74,222,128,0.4)"><span class="en">View Full Quality Dashboard →</span><span class="mr">संपूर्ण गुणवत्ता डॅशबोर्ड पाहा →</span></a>
+  </div>
+</section>
+
+<!-- FARMER & SUSTAINABILITY -->
+<section id="sustainability" style="background:white">
+  <div class="farmer-grid">
+    <div class="farmer-imgs">
+      <div class="farmer-img" style="background:#EEF5EC;font-size:60px;grid-row:span 2;min-height:240px">🌿</div>
+      <div class="farmer-img" style="background:#FDF3E0">🐄</div>
+      <div class="farmer-img" style="background:#E8F4F8">🏘️</div>
+    </div>
+    <div>
+      <div class="section-tag"><span class="en">Know Your Farmer</span><span class="mr">तुमच्या शेतकऱ्याला ओळखा</span></div>
+      <h2 class="section-title"><span class="en">Milk From Real Hands,<br>Real Villages</span><span class="mr">खऱ्या हातांनी, खऱ्या गावांतून</span></h2>
+      <p style="font-size:15px;color:var(--text-muted);line-height:1.7;margin-bottom:22px"><span class="en">Every drop in your pouch comes from hardworking farmers in Kasarshirambe and surrounding villages who have trusted our family since 2000.</span><span class="mr">तुमच्या पाउचमधील प्रत्येक थेंब कसारशिरांबे आणि जवळच्या गावांतील मेहनती शेतकऱ्यांकडून येतो.</span></p>
+      <div class="fp-row"><div class="fp-dot"></div><div style="font-size:14px;color:var(--text-muted);line-height:1.6"><strong><span class="en">Above market-rate payments</span><span class="mr">बाजारभावापेक्षा जास्त मोबदला</span></strong> — <span class="en">farmers earn fairly, every month</span><span class="mr">शेतकरी दरमहा न्याय्य कमाई करतात</span></div></div>
+      <div class="fp-row"><div class="fp-dot"></div><div style="font-size:14px;color:var(--text-muted);line-height:1.6"><strong><span class="en">Animal welfare standards</span><span class="mr">प्राणी कल्याण मानके</span></strong> — <span class="en">all partner farmers follow humane cattle care</span><span class="mr">सर्व भागीदार शेतकरी मानवीय गुरे काळजी पाळतात</span></div></div>
+      <div class="fp-row"><div class="fp-dot"></div><div style="font-size:14px;color:var(--text-muted);line-height:1.6"><strong><span class="en">80% less plastic</span><span class="mr">८०% कमी प्लास्टिक</span></strong> — <span class="en">pouch packaging vs traditional bottles</span><span class="mr">पाउच पॅकेजिंग, पारंपारिक बाटल्यांच्या तुलनेत</span></div></div>
+      <div class="fp-row"><div class="fp-dot"></div><div style="font-size:14px;color:var(--text-muted);line-height:1.6"><strong><span class="en">Zero preservatives</span><span class="mr">शून्य परिरक्षक</span></strong> — <span class="en">all products naturally processed</span><span class="mr">सर्व उत्पादने नैसर्गिकरित्या प्रक्रिया केलेली</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL RESPONSIBILITY -->
+<section class="social-bg">
+  <div class="section-header text-center">
+    <div class="section-tag"><span class="en">Social Responsibility</span><span class="mr">सामाजिक जबाबदारी</span></div>
+    <h2 class="section-title"><span class="en">Giving Back to Our Community</span><span class="mr">समाजाला परत देणे</span></h2>
+  </div>
+  <div class="social-grid">
+    <div class="social-card"><div class="s-icon">🏫</div><div><div class="s-title"><span class="en">School Visits Welcome</span><span class="mr">शाळा भेटींचे स्वागत</span></div><div class="s-desc"><span class="en">We open our collection center to school students to learn about dairy farming firsthand.</span><span class="mr">शाळेच्या विद्यार्थ्यांना आमचे संकलन केंद्र पाहण्यासाठी आमंत्रण.</span></div></div></div>
+    <div class="social-card"><div class="s-icon">🎓</div><div><div class="s-title"><span class="en">College Student Internships</span><span class="mr">महाविद्यालयीन विद्यार्थी इंटर्नशिप</span></div><div class="s-desc"><span class="en">Agriculture and food technology students can visit or intern with us for real-world dairy knowledge.</span><span class="mr">कृषी व अन्न तंत्रज्ञान विद्यार्थ्यांना इंटर्नशिपची संधी.</span></div></div></div>
+    <div class="social-card"><div class="s-icon">👨‍🌾</div><div><div class="s-title"><span class="en">Farmer Income Support</span><span class="mr">शेतकरी उत्पन्न आधार</span></div><div class="s-desc"><span class="en">We consistently pay above-MSP rates to small milk farmers across Karad Taluka.</span><span class="mr">कराड तालुक्यातील लहान दूध शेतकऱ्यांना MSP पेक्षा जास्त दर दिला जातो.</span></div></div></div>
+    <div class="social-card"><div class="s-icon">♻️</div><div><div class="s-title"><span class="en">Green Delivery Initiative</span><span class="mr">हरित वितरण उपक्रम</span></div><div class="s-desc"><span class="en">Our waste pouch collection prevents hundreds of pouches from entering landfills every day.</span><span class="mr">आमचे कचरा पाउच संकलन दररोज शेकडो पाउच लॅंडफिलमध्ये जाण्यापासून प्रतिबंध करते.</span></div></div></div>
+    <div class="social-card"><div class="s-icon">🙏</div><div><div class="s-title"><span class="en">Festival Community Support</span><span class="mr">सणाचा सामुदायिक आधार</span></div><div class="s-desc"><span class="en">On major festivals, we donate dairy products to local temples and community events in Karad.</span><span class="mr">प्रमुख सणांवर स्थानिक मंदिरे आणि सामुदायिक कार्यक्रमांना दुग्धजन्य पदार्थ दान.</span></div></div></div>
+    <div class="social-card"><div class="s-icon">💪</div><div><div class="s-title"><span class="en">Women Farmer Empowerment</span><span class="mr">महिला शेतकरी सक्षमीकरण</span></div><div class="s-desc"><span class="en">Over 40% of our farmer network consists of women-run households. We prioritize their inclusion.</span><span class="mr">आमच्या शेतकरी नेटवर्कपैकी ४०% पेक्षा जास्त महिला-संचालित कुटुंबे आहेत.</span></div></div></div>
+  </div>
+</section>
+
+<!-- BRANCHES -->
+<section id="branches" style="background:white">
+  <div class="section-header">
+    <div class="section-tag"><span class="en">Our Presence</span><span class="mr">आमची उपस्थिती</span></div>
+    <h2 class="section-title"><span class="en">Find Us Near You</span><span class="mr">आम्हाला जवळ शोधा</span></h2>
+    <p class="section-sub"><span class="en">Visit any of our stores for single-purchase products. Monthly subscribers get doorstep delivery.</span><span class="mr">एकल खरेदीसाठी कोणत्याही दुकानाला भेट द्या. मासिक सदस्यांना घरपोच वितरण.</span></p>
+  </div>
+  <div class="branch-grid">
+    <div class="branch-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><div class="branch-dot"></div><div style="font-weight:600;font-size:15px">Kasarshirambe HQ</div><span style="font-size:11px;background:var(--green-pale);color:var(--green);padding:2px 8px;border-radius:6px;font-weight:500">Main Center</span></div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.5;margin-bottom:8px"><span class="en">Kasarshirambe Village, Karad Taluka, Satara – 415110</span><span class="mr">कसारशिरांबे गाव, कराड तालुका, सातारा – ४१५११०</span></div>
+      <div style="font-size:12px;color:var(--gold);font-weight:500">⏰ 5:00 AM – 10:00 AM &amp; 4:00 PM – 8:00 PM</div>
+    </div>
+    <div class="branch-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><div class="branch-dot"></div><div style="font-weight:600;font-size:15px">Karad City Store</div><span style="font-size:11px;background:#EAF2FF;color:var(--blue);padding:2px 8px;border-radius:6px;font-weight:500">Retail</span></div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.5;margin-bottom:8px"><span class="en">Main Road, Karad, Satara District – 415110</span><span class="mr">मुख्य रस्ता, कराड, सातारा जिल्हा – ४१५११०</span></div>
+      <div style="font-size:12px;color:var(--gold);font-weight:500">⏰ <span class="en">6:00 AM – 9:00 PM daily</span><span class="mr">सकाळी ६ – रात्री ९, दररोज</span></div>
+    </div>
+    <div class="branch-card" style="border-style:dashed">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><div class="branch-dot" style="background:var(--gold)"></div><div style="font-weight:600;font-size:15px"><span class="en">Coming Soon</span><span class="mr">लवकरच येत आहे</span></div><span style="font-size:11px;background:var(--gold-light);color:var(--gold);padding:2px 8px;border-radius:6px;font-weight:500"><span class="en">2026</span><span class="mr">२०२६</span></span></div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.5"><span class="en">New branches planned for Satara and Kolhapur. Register your interest!</span><span class="mr">सातारा आणि कोल्हापूरसाठी नवीन शाखा नियोजित. तुमची स्वारस्य नोंदवा!</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLAINT -->
+<section id="contact" style="background:var(--cream)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start">
+    <div>
+      <div class="section-tag"><span class="en">We're Listening</span><span class="mr">आम्ही ऐकतो</span></div>
+      <h2 class="section-title"><span class="en">Share Feedback or a Complaint</span><span class="mr">अभिप्राय किंवा तक्रार द्या</span></h2>
+      <p style="font-size:15px;color:var(--text-muted);line-height:1.7;margin-bottom:24px"><span class="en">We take every complaint seriously. Tell us and we will make it right within 24 hours.</span><span class="mr">आम्ही प्रत्येक तक्रार गांभीर्याने घेतो. सांगा, आम्ही २४ तासांत सुधारणा करू.</span></p>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:42px;height:42px;background:var(--green-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px">📞</div><div><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em"><span class="en">Call Us</span><span class="mr">फोन करा</span></div><div style="font-weight:500">+91 98765 43210</div></div></div>
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:42px;height:42px;background:var(--green-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px">💬</div><div><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">WhatsApp</div><div style="font-weight:500"><span class="en">Quick message for fast resolution</span><span class="mr">जलद निराकरणासाठी संदेश</span></div></div></div>
+        <div style="display:flex;align-items:center;gap:12px"><div style="width:42px;height:42px;background:var(--green-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px">🌐</div><div><div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">Portal</div><div style="font-weight:500"><a href="customer-portal.html" style="color:var(--green);text-decoration:none"><span class="en">Login to file complaint online</span><span class="mr">ऑनलाइन तक्रार दाखल करण्यासाठी लॉगिन करा</span></a></div></div></div>
+      </div>
+    </div>
+    <div class="c-form">
+      <h3 style="font-family:'Playfair Display',serif;font-size:19px;margin-bottom:18px"><span class="en">Submit a Complaint</span><span class="mr">तक्रार सादर करा</span></h3>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label"><span class="en">Your Name</span><span class="mr">तुमचे नाव</span></label><input class="form-input" type="text" placeholder="Full name"></div>
+        <div class="form-group"><label class="form-label"><span class="en">Mobile</span><span class="mr">मोबाइल</span></label><input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX"></div>
+      </div>
+      <div class="form-group"><label class="form-label"><span class="en">Type</span><span class="mr">प्रकार</span></label><select class="form-select"><option><span class="en">Select...</span></option><option>Late / Missed Delivery</option><option>Product Quality</option><option>Delivery Person Behaviour</option><option>Billing Issue</option><option>General Feedback</option></select></div>
+      <div class="form-group"><label class="form-label"><span class="en">Details</span><span class="mr">तपशील</span></label><textarea class="form-textarea" placeholder="Describe your issue..."></textarea></div>
+      <button class="btn-primary" style="width:100%" onclick="showToast('Complaint submitted! We will contact you within 24 hours. ✓')"><span class="en">Submit</span><span class="mr">सादर करा</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section class="register-bg" id="register">
+  <div class="register-inner">
+    <div>
+      <div class="section-tag" style="color:var(--gold-light)"><span class="en">Join the Family</span><span class="mr">कुटुंबात सामील व्हा</span></div>
+      <h2 class="section-title" style="color:white"><span class="en">Create Your Account & Subscribe</span><span class="mr">खाते तयार करा आणि सदस्य व्हा</span></h2>
+      <p style="font-size:15px;color:rgba(255,255,255,0.75);margin-bottom:24px;line-height:1.7"><span class="en">Register in seconds using your Google account. You can choose a different display name for your delivery profile.</span><span class="mr">Google खाते वापरून काही सेकंदात नोंदणी करा. तुमच्या वितरण प्रोफाइलसाठी वेगळे प्रदर्शन नाव निवडा.</span></p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.85);font-size:14px"><span style="color:var(--gold)">✓</span> <span class="en">Google Sign-in — no new password needed</span><span class="mr">Google साइन-इन — नवीन पासवर्ड नाही</span></div>
+        <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.85);font-size:14px"><span style="color:var(--gold)">✓</span> <span class="en">Set custom display name for delivery card</span><span class="mr">वितरण कार्डासाठी कस्टम नाव सेट करा</span></div>
+        <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.85);font-size:14px"><span style="color:var(--gold)">✓</span> <span class="en">Add photo, address & choose milk type</span><span class="mr">फोटो, पत्ता आणि दुधाचा प्रकार निवडा</span></div>
+        <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.85);font-size:14px"><span style="color:var(--gold)">✓</span> <span class="en">View delivery records & bills anytime</span><span class="mr">केव्हाही वितरण नोंदी व बिले पाहा</span></div>
+      </div>
+    </div>
+    <div class="register-card">
+      <h3 style="font-family:'Playfair Display',serif;font-size:20px;color:var(--green);margin-bottom:6px"><span class="en">Create Your Account</span><span class="mr">तुमचे खाते तयार करा</span></h3>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:18px"><span class="en">Free · Takes less than 2 minutes</span><span class="mr">मोफत · २ मिनिटांपेक्षा कमी वेळ</span></p>
+      <a href="customer-portal.html" class="google-btn">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/><path d="M3.964 10.71c-.18-.54-.282-1.117-.282-1.71s.102-1.17.282-1.71V4.958H.957C.347 6.173 0 7.548 0 9s.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/></svg>
+        <span class="en">Continue with Google</span><span class="mr">Google सह सुरू ठेवा</span>
+      </a>
+      <div class="divider"><div class="div-line"></div><div class="div-text"><span class="en">or register manually</span><span class="mr">किंवा मॅन्युअली नोंदणी करा</span></div><div class="div-line"></div></div>
+      <div class="form-group"><label class="form-label"><span class="en">Display Name</span><span class="mr">प्रदर्शन नाव</span></label><input class="form-input" type="text" placeholder="e.g. Patil Family"></div>
+      <div class="form-group"><label class="form-label"><span class="en">Mobile Number</span><span class="mr">मोबाइल नंबर</span></label><input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX"></div>
+      <div class="form-group"><label class="form-label"><span class="en">Delivery Address</span><span class="mr">वितरण पत्ता</span></label><input class="form-input" type="text" placeholder="House no, Street, Village, Pincode"></div>
+      <a href="customer-portal.html" class="btn-primary" style="width:100%;text-align:center;display:block;margin-top:8px"><span class="en">Create Account & Subscribe</span><span class="mr">खाते तयार करा व सदस्य व्हा</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:32px;height:32px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2C8 2 5 5 5 9c0 2.5 1 4.5 3 6v5a2 2 0 002 2h4a2 2 0 002-2v-5c2-1.5 3-3.5 3-6 0-4-3-7-7-7zm0 2c2.8 0 5 2.2 5 5 0 1.8-.8 3.3-2 4.3V20h-6v-6.7C7.8 12.3 7 10.8 7 9c0-2.8 2.2-5 5-5z"/></svg></div>
+        <div><div style="font-family:'Playfair Display',serif;font-size:16px;color:white">Niraj Milk</div><div style="font-size:10px;color:var(--gold-light);letter-spacing:0.05em">& MILK PRODUCTS</div></div>
+      </div>
+      <p><span class="en">Pure milk from Kasarshirambe, delivered fresh to your home every morning since 2000. Supporting local farmers, nourishing families.</span><span class="mr">कसारशिरांबेचे शुद्ध दूध, २००० पासून दररोज सकाळी तुमच्या घरी ताजे. स्थानिक शेतकऱ्यांना आधार, कुटुंबांना पोषण.</span></p>
+    </div>
+    <div class="footer-col"><h4><span class="en">Products</span><span class="mr">उत्पादने</span></h4><ul><li><a href="#products">Cow Milk / गाईचे दूध</a></li><li><a href="#products">Buffalo Milk / म्हशीचे दूध</a></li><li><a href="#products">Dahi / दही</a></li><li><a href="#products">Paneer / पनीर</a></li><li><a href="#products">Shrikhand / श्रीखंड</a></li><li><a href="#products">Ghee / तूप</a></li></ul></div>
+    <div class="footer-col"><h4><span class="en">Company</span><span class="mr">कंपनी</span></h4><ul><li><a href="#about">About Us</a></li><li><a href="#sustainability">Our Farmers</a></li><li><a href="#quality"><span class="en">Quality Dashboard</span><span class="mr">गुणवत्ता डॅशबोर्ड</span></a></li><li><a href="quality-dashboard.html"><span class="en">Live Quality Board</span><span class="mr">थेट गुणवत्ता बोर्ड</span></a></li><li><a href="#branches">Branches</a></li></ul></div>
+    <div class="footer-col"><h4><span class="en">Portals</span><span class="mr">पोर्टल</span></h4><ul><li><a href="customer-portal.html"><span class="en">Customer Portal</span><span class="mr">ग्राहक पोर्टल</span></a></li><li><a href="owner-dashboard.html"><span class="en">Owner Dashboard</span><span class="mr">मालक डॅशबोर्ड</span></a></li><li><a href="quality-dashboard.html"><span class="en">Quality Dashboard</span><span class="mr">गुणवत्ता डॅशबोर्ड</span></a></li><li><a href="#contact"><span class="en">Complaint</span><span class="mr">तक्रार</span></a></li><li><a href="#register"><span class="en">Register</span><span class="mr">नोंदणी</span></a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Niraj Milk & Milk Products · Kasarshirambe, Karad, Satara, Maharashtra</p>
+    <div class="since-badge"><span class="en">Trusted since 2000 · 25+ Years</span><span class="mr">२००० पासून विश्वासू · २५+ वर्षे</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function toggleLang(){
+  const isEn=document.body.classList.contains('lang-en');
+  document.body.classList.toggle('lang-en',!isEn);
+  document.body.classList.toggle('lang-mr',isEn);
+  document.getElementById('langBtn').textContent=isEn?'English':'मराठी';
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const t=document.querySelector(this.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+  });
+});
+</script>
+</body>
+</html>

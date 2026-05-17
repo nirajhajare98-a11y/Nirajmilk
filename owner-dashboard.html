@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Dashboard – Niraj Milk & Milk Products</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#FDF8F0;--white:#fff;--green:#2D5A27;--green-light:#4A8C42;
+  --green-pale:#EEF5EC;--gold:#C9973A;--gold-light:#F5E6C8;
+  --text:#1A1A1A;--text-muted:#666;--border:#E8E0D0;
+  --danger:#C0392B;--danger-light:#FDECEA;--blue:#1A5276;--blue-light:#EAF2FF;
+}
+body{font-family:'DM Sans',sans-serif;background:#f0f2f5;color:var(--text);min-height:100vh}
+h1,h2,h3,h4{font-family:'Playfair Display',serif}
+
+/* TOPBAR */
+.topbar{background:var(--green);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px;position:fixed;top:0;left:0;right:0;z-index:100}
+.logo-text{font-family:'Playfair Display',serif;font-size:16px;color:white}
+.logo-sub{font-size:10px;color:var(--gold-light)}
+.topbar-right{display:flex;align-items:center;gap:16px}
+.owner-badge{background:var(--gold);color:white;font-size:11px;padding:4px 12px;border-radius:10px;font-weight:600}
+.topbar-user{display:flex;align-items:center;gap:8px;color:white;font-size:13px}
+.user-av{width:32px;height:32px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:white}
+.notif-btn{background:rgba(255,255,255,0.15);border:none;color:white;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh;padding-top:56px}
+.sidebar{background:white;border-right:1px solid var(--border);padding:20px 0;position:fixed;top:56px;left:0;width:220px;height:calc(100vh - 56px);overflow-y:auto}
+.main{margin-left:220px;padding:24px}
+
+/* SIDEBAR */
+.nav-label{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;padding:0 16px;margin:16px 0 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;font-size:13px;color:var(--text-muted);font-weight:500;transition:all 0.2s}
+.nav-item:hover{background:var(--cream);color:var(--text)}
+.nav-item.active{background:var(--green-pale);color:var(--green);border-right:3px solid var(--green)}
+.nav-icon{font-size:15px;width:18px}
+.nav-badge{background:var(--danger);color:white;font-size:10px;padding:1px 6px;border-radius:8px;margin-left:auto}
+
+/* PAGE */
+.page{display:none}.page.active{display:block}
+.page-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.page-title{font-size:22px;color:var(--text)}
+.page-sub{font-size:13px;color:var(--text-muted);margin-top:2px}
+
+/* STAT CARDS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat{background:white;border-radius:12px;padding:18px;border:1px solid var(--border);position:relative;overflow:hidden}
+.stat-accent{position:absolute;top:0;left:0;bottom:0;width:4px}
+.stat-icon{font-size:22px;margin-bottom:10px}
+.stat-val{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--text);margin-bottom:2px}
+.stat-label{font-size:12px;color:var(--text-muted)}
+.stat-change{font-size:11px;margin-top:6px}
+.up{color:#27AE60}.down{color:var(--danger)}
+
+/* CARDS */
+.card{background:white;border-radius:12px;border:1px solid var(--border);overflow:hidden;margin-bottom:20px}
+.card-hdr{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:14px;font-weight:600;color:var(--text)}
+.card-body{padding:18px}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 14px;color:var(--text-muted);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.04em;background:#fafaf8;border-bottom:1px solid var(--border)}
+td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafaf8}
+
+/* BADGES */
+.badge{display:inline-block;padding:3px 9px;border-radius:7px;font-size:11px;font-weight:500}
+.bg{background:var(--green-pale);color:var(--green)}
+.bo{background:var(--gold-light);color:var(--gold)}
+.br{background:var(--danger-light);color:var(--danger)}
+.bb{background:var(--blue-light);color:var(--blue)}
+.bgr{background:#f0f0f0;color:#888}
+
+/* CUSTOMER CARD */
+.customer-card{background:white;border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.cust-avatar{width:44px;height:44px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-weight:600;color:white;font-size:16px}
+.cust-name{font-weight:600;font-size:14px;color:var(--text)}
+.cust-sub{font-size:12px;color:var(--text-muted);margin-top:2px}
+.cust-actions{display:flex;gap:8px}
+.icon-btn{background:var(--cream);border:1px solid var(--border);width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px;transition:all 0.2s}
+.icon-btn:hover{background:var(--green-pale);border-color:var(--green)}
+
+/* DELIVERY TODAY */
+.today-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:20px}
+.delivery-tile{background:white;border:1px solid var(--border);border-radius:12px;padding:14px;position:relative}
+.delivery-tile.done{border-left:4px solid var(--green)}
+.delivery-tile.pending{border-left:4px solid var(--gold)}
+.delivery-tile.missed{border-left:4px solid var(--danger)}
+.tile-name{font-weight:600;font-size:13px;color:var(--text)}
+.tile-addr{font-size:11px;color:var(--text-muted);margin:3px 0 8px;line-height:1.4}
+.tile-product{font-size:12px;color:var(--text-muted)}
+.tile-time{font-size:11px;font-weight:500;color:var(--green);margin-top:6px}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:999;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:white;border-radius:16px;width:600px;max-height:80vh;overflow-y:auto}
+.modal-hdr{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-size:18px;color:var(--text)}
+.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-muted)}
+.modal-body{padding:24px}
+
+/* FORM */
+.form-group{margin-bottom:14px}
+.form-label{font-size:11px;font-weight:500;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;display:block;margin-bottom:5px}
+.form-input{width:100%;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none}
+.form-input:focus{border-color:var(--green);background:white}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-select{width:100%;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;appearance:none}
+.btn-green{background:var(--green);color:white;border:none;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s}
+.btn-green:hover{background:var(--green-light)}
+.btn-outline{background:white;color:var(--text);border:1px solid var(--border);padding:10px 20px;border-radius:10px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+/* QUALITY METER */
+.quality-bar-wrap{margin-bottom:16px}
+.quality-bar-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+.quality-bar-track{background:var(--border);border-radius:4px;height:8px;overflow:hidden}
+.quality-bar-fill{height:100%;border-radius:4px;transition:width 0.5s}
+.bar-green{background:var(--green)}.bar-gold{background:var(--gold)}.bar-red{background:var(--danger)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--green);color:white;padding:12px 20px;border-radius:10px;font-size:13px;z-index:9999;transform:translateY(60px);opacity:0;transition:all 0.3s}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* SEARCH */
+.search-bar{display:flex;align-items:center;gap:10px;background:white;border:1px solid var(--border);border-radius:10px;padding:8px 14px;margin-bottom:20px}
+.search-bar input{border:none;outline:none;font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;flex:1;background:transparent}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div>
+    <div class="logo-text">Niraj Milk – Owner Panel</div>
+    <div class="logo-sub">Kasarshirambe, Karad · Admin Access</div>
+  </div>
+  <div class="topbar-right">
+    <div class="owner-badge">OWNER</div>
+    <button class="notif-btn" onclick="showToast('3 new complaints pending review')">🔔</button>
+    <div class="topbar-user">
+      <div class="user-av">NP</div>
+      <span>Niraj Patil</span>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="nav-label">Overview</div>
+    <div class="nav-item active" onclick="showPage('dashboard',this)"><span class="nav-icon">📊</span> Dashboard</div>
+    <div class="nav-item" onclick="showPage('today',this)"><span class="nav-icon">🌅</span> Today's Deliveries</div>
+    <div class="nav-item" onclick="showPage('quality',this)"><span class="nav-icon">🧪</span> Milk Quality</div>
+
+    <div class="nav-label">Customers</div>
+    <div class="nav-item" onclick="showPage('customers',this)"><span class="nav-icon">👥</span> All Customers</div>
+    <div class="nav-item" onclick="showPage('addcustomer',this)"><span class="nav-icon">➕</span> Add Customer</div>
+    <div class="nav-item" onclick="showPage('subscriptions',this)"><span class="nav-icon">📦</span> Subscriptions</div>
+
+    <div class="nav-label">Finance</div>
+    <div class="nav-item" onclick="showPage('billing',this)"><span class="nav-icon">🧾</span> Billing</div>
+    <div class="nav-item" onclick="showPage('reports',this)"><span class="nav-icon">📈</span> Reports</div>
+
+    <div class="nav-label">Operations</div>
+    <div class="nav-item" onclick="showPage('complaints',this)"><span class="nav-icon">📢</span> Complaints <span class="nav-badge">3</span></div>
+    <div class="nav-item" onclick="showPage('branches',this)"><span class="nav-icon">🏪</span> Branches</div>
+
+    <div class="nav-label">Website</div>
+    <div class="nav-item" onclick="window.open('index.html')"><span class="nav-icon">🌐</span> View Website</div>
+    <div class="nav-item" onclick="window.open('customer-portal.html')"><span class="nav-icon">👤</span> Customer Portal</div>
+    <div class="nav-item" onclick="window.open('quality-dashboard.html')"><span class="nav-icon">🥛</span> Quality Board</div>
+  </aside>
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+      <div class="page-hdr">
+        <div><h2 class="page-title">Good Morning, Niraj 🌅</h2><p class="page-sub">Monday, 18 May 2026 · Kasarshirambe Collection Center</p></div>
+        <button class="btn-green" onclick="showModal('addDeliveryModal')">+ Mark Delivery</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><div class="stat-accent" style="background:var(--green)"></div><div class="stat-icon">👥</div><div class="stat-val">142</div><div class="stat-label">Total Active Subscribers</div><div class="stat-change up">↑ 8 this month</div></div>
+        <div class="stat"><div class="stat-accent" style="background:var(--gold)"></div><div class="stat-icon">🚴</div><div class="stat-val">138</div><div class="stat-label">Delivered Today</div><div class="stat-change up">97.2% completion rate</div></div>
+        <div class="stat"><div class="stat-accent" style="background:var(--blue)"></div><div class="stat-icon">💰</div><div class="stat-val">₹2.4L</div><div class="stat-label">Revenue (May)</div><div class="stat-change up">↑ 12% vs April</div></div>
+        <div class="stat"><div class="stat-accent" style="background:var(--danger)"></div><div class="stat-icon">📢</div><div class="stat-val">3</div><div class="stat-label">Open Complaints</div><div class="stat-change down">Needs attention</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">Today's Delivery Summary</div><span class="badge bg">18 May 2026</span></div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px">
+              <div style="text-align:center;background:var(--green-pale);border-radius:8px;padding:12px"><div style="font-size:22px;font-weight:700;color:var(--green)">138</div><div style="font-size:11px;color:var(--text-muted)">Delivered</div></div>
+              <div style="text-align:center;background:var(--gold-light);border-radius:8px;padding:12px"><div style="font-size:22px;font-weight:700;color:var(--gold)">3</div><div style="font-size:11px;color:var(--text-muted)">Pending</div></div>
+              <div style="text-align:center;background:var(--danger-light);border-radius:8px;padding:12px"><div style="font-size:22px;font-weight:700;color:var(--danger)">1</div><div style="font-size:11px;color:var(--text-muted)">Missed</div></div>
+            </div>
+            <div class="quality-bar-wrap"><div class="quality-bar-label"><span style="font-size:13px">Cow Milk Pouches</span><span style="font-size:13px;font-weight:600">98 delivered</span></div><div class="quality-bar-track"><div class="quality-bar-fill bar-green" style="width:90%"></div></div></div>
+            <div class="quality-bar-wrap"><div class="quality-bar-label"><span style="font-size:13px">Buffalo Milk Pouches</span><span style="font-size:13px;font-weight:600">40 delivered</span></div><div class="quality-bar-track"><div class="quality-bar-fill bar-gold" style="width:75%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hdr"><div class="card-title">Today's Milk Quality</div><a href="quality-dashboard.html" style="font-size:12px;color:var(--green);text-decoration:none">View Full Dashboard →</a></div>
+          <div class="card-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+              <div style="background:var(--green-pale);border-radius:10px;padding:14px;text-align:center"><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Cow Milk Fat %</div><div style="font-size:24px;font-weight:700;color:var(--green)">3.8%</div><div style="font-size:10px;color:var(--green)">✓ Good</div></div>
+              <div style="background:var(--gold-light);border-radius:10px;padding:14px;text-align:center"><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Buffalo Milk Fat %</div><div style="font-size:24px;font-weight:700;color:var(--gold)">7.2%</div><div style="font-size:10px;color:var(--green)">✓ Excellent</div></div>
+              <div style="background:var(--cream);border-radius:10px;padding:14px;text-align:center"><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Cow SNF %</div><div style="font-size:24px;font-weight:700;color:var(--text)">8.4%</div><div style="font-size:10px;color:var(--green)">✓ Pass</div></div>
+              <div style="background:var(--cream);border-radius:10px;padding:14px;text-align:center"><div style="font-size:11px;color:var(--text-muted);margin-bottom:4px">Collection (L)</div><div style="font-size:24px;font-weight:700;color:var(--text)">480 L</div><div style="font-size:10px;color:var(--green)">↑ vs yesterday</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">Open Complaints</div><span class="badge br">3 pending</span></div>
+        <table>
+          <thead><tr><th>Customer</th><th>Type</th><th>Filed On</th><th>Description</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><b>Patil Family</b></td><td>Late Delivery</td><td>17 May 2026</td><td>Milk came at 8 AM</td><td><span class="badge bo">Under Review</span></td><td><button class="btn-green" style="padding:5px 12px;font-size:11px" onclick="showToast('Complaint marked as resolved ✓')">Resolve</button></td></tr>
+            <tr><td><b>Sharma House</b></td><td>Product Quality</td><td>16 May 2026</td><td>Sour smell in dahi</td><td><span class="badge bo">Under Review</span></td><td><button class="btn-green" style="padding:5px 12px;font-size:11px" onclick="showToast('Complaint marked as resolved ✓')">Resolve</button></td></tr>
+            <tr><td><b>Desai Family</b></td><td>Delivery Person</td><td>15 May 2026</td><td>Rude behaviour</td><td><span class="badge br">Escalated</span></td><td><button class="btn-green" style="padding:5px 12px;font-size:11px" onclick="showToast('Complaint marked as resolved ✓')">Resolve</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TODAY'S DELIVERIES -->
+    <div id="page-today" class="page">
+      <div class="page-hdr">
+        <div><h2 class="page-title">Today's Deliveries</h2><p class="page-sub">18 May 2026 · 142 total subscribers</p></div>
+        <div style="display:flex;gap:10px">
+          <button class="btn-outline">Export CSV</button>
+          <button class="btn-green" onclick="showToast('All delivery records refreshed ✓')">Refresh</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:20px">
+        <button class="badge bg" style="cursor:pointer;padding:6px 14px;border:none;font-size:12px">All (142)</button>
+        <button class="badge bo" style="cursor:pointer;padding:6px 14px;border:none;font-size:12px">Pending (3)</button>
+        <button class="badge br" style="cursor:pointer;padding:6px 14px;border:none;font-size:12px">Missed (1)</button>
+        <button class="badge bgr" style="cursor:pointer;padding:6px 14px;border:none;font-size:12px">Delivered (138)</button>
+      </div>
+      <div class="today-grid" id="todayGrid"></div>
+    </div>
+
+    <!-- CUSTOMERS -->
+    <div id="page-customers" class="page">
+      <div class="page-hdr">
+        <div><h2 class="page-title">All Customers</h2><p class="page-sub">142 active subscribers</p></div>
+        <button class="btn-green" onclick="showPage('addcustomer',document.querySelector('.nav-item:nth-child(6)'))">+ Add Customer</button>
+      </div>
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" placeholder="Search by name, mobile, or address..." oninput="filterCustomers(this.value)">
+      </div>
+      <div id="customerList"></div>
+    </div>
+
+    <!-- ADD CUSTOMER -->
+    <div id="page-addcustomer" class="page">
+      <div class="page-hdr">
+        <div><h2 class="page-title">Add New Customer</h2><p class="page-sub">Register a new subscriber account</p></div>
+      </div>
+      <div class="card" style="max-width:640px">
+        <div class="card-hdr"><div class="card-title">Customer Details</div></div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" placeholder="Customer full name"></div>
+            <div class="form-group"><label class="form-label">Display Name</label><input class="form-input" placeholder="e.g. Sharma Family"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Mobile Number</label><input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX"></div>
+            <div class="form-group"><label class="form-label">WhatsApp Number</label><input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Full Delivery Address</label><input class="form-input" placeholder="House no, street, landmark, village/city, pincode"></div>
+          <div class="form-group"><label class="form-label">Upload Customer Photo</label><input class="form-input" type="file" accept="image/*"></div>
+          <div class="card-hdr" style="margin:20px -18px 16px;padding:12px 18px;background:var(--cream)"><div class="card-title" style="font-size:13px">Subscription Details</div></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Milk Type</label><select class="form-select"><option>Cow Milk</option><option>Buffalo Milk</option><option>Both</option></select></div>
+            <div class="form-group"><label class="form-label">Pouch Size</label><select class="form-select"><option>1000ml</option><option>500ml</option><option>500ml + 1000ml</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Daily Quantity</label><select class="form-select"><option>1 Pouch</option><option>2 Pouches</option><option>3 Pouches</option></select></div>
+            <div class="form-group"><label class="form-label">Start Date</label><input class="form-input" type="date"></div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:8px">
+            <button class="btn-green" onclick="showToast('Customer added successfully! ✓')">Add Customer & Start Subscription</button>
+            <button class="btn-outline" onclick="showPage('customers',null)">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBSCRIPTIONS -->
+    <div id="page-subscriptions" class="page">
+      <div class="page-hdr"><div><h2 class="page-title">Subscriptions</h2><p class="page-sub">Manage all active and paused subscriptions</p></div></div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">Active Subscriptions (142)</div><button class="btn-green" style="font-size:12px;padding:6px 14px">Export</button></div>
+        <table>
+          <thead><tr><th>Customer</th><th>Product</th><th>Size</th><th>Qty/Day</th><th>Start Date</th><th>Monthly Bill</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="subTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BILLING -->
+    <div id="page-billing" class="page">
+      <div class="page-hdr">
+        <div><h2 class="page-title">Billing</h2><p class="page-sub">May 2026 · 142 customers</p></div>
+        <div style="display:flex;gap:10px">
+          <button class="btn-outline">Generate All Bills</button>
+          <button class="btn-green" onclick="showToast('Bills sent via WhatsApp to all customers ✓')">Send via WhatsApp</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
+        <div class="stat"><div class="stat-accent" style="background:var(--green)"></div><div class="stat-val">₹2,41,800</div><div class="stat-label">Total Due (May)</div></div>
+        <div class="stat"><div class="stat-accent" style="background:var(--gold)"></div><div class="stat-val">₹68,400</div><div class="stat-label">Pending Collection</div></div>
+        <div class="stat"><div class="stat-accent" style="background:var(--blue)"></div><div class="stat-val">₹1,73,400</div><div class="stat-label">Collected</div></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">Customer Bills – May 2026</div></div>
+        <table>
+          <thead><tr><th>Customer</th><th>Deliveries</th><th>Product</th><th>Amount</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="billingTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- COMPLAINTS -->
+    <div id="page-complaints" class="page">
+      <div class="page-hdr"><div><h2 class="page-title">Complaints</h2><p class="page-sub">All customer complaints and feedback</p></div></div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">All Complaints</div><span class="badge br">3 Open</span></div>
+        <table>
+          <thead><tr><th>Customer</th><th>Type</th><th>Date</th><th>Description</th><th>Status</th><th>Resolve</th></tr></thead>
+          <tbody>
+            <tr><td><b>Patil Family</b><br><span style="font-size:11px;color:var(--text-muted)">+91 98765 43210</span></td><td>Late Delivery</td><td>17 May</td><td>Milk arrived at 8 AM, not before 7 AM</td><td><span class="badge bo">Open</span></td><td><button class="btn-green" style="padding:5px 12px;font-size:11px" onclick="showToast('Resolved ✓')">Mark Resolved</button></td></tr>
+            <tr><td><b>Sharma House</b><br><span style="font-size:11px;color:var(--text-muted)">+91 87654 32109</span></td><td>Product Quality</td><td>16 May</td><td>Dahi had slight sour smell when delivered</td><td><span class="badge bo">Open</span></td><td><button class="btn-green" style="padding:5px 12px;font-size:11px" onclick="showToast('Resolved ✓')">Mark Resolved</button></td></tr>
+            <tr><td><b>Desai Family</b><br><span style="font-size:11px;color:var(--text-muted)">+91 76543 21098</span></td><td>Delivery Person</td><td>15 May</td><td>Delivery boy was rude when asked about timing</td><td><span class="badge br">Escalated</span></td><td><button class="btn-green" style="padding:5px 12px;font-size:11px" onclick="showToast('Resolved ✓')">Mark Resolved</button></td></tr>
+            <tr><td><b>Joshi Niwas</b></td><td>Billing</td><td>10 May</td><td>Extra amount charged this month</td><td><span class="badge bg">Resolved</span></td><td><span style="font-size:12px;color:var(--text-muted)">Done</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- QUALITY -->
+    <div id="page-quality" class="page">
+      <div class="page-hdr">
+        <div><h2 class="page-title">Milk Quality Records</h2><p class="page-sub">Daily quality test logs from collection center</p></div>
+        <a href="quality-dashboard.html" class="btn-green" style="text-decoration:none;display:inline-block">Open Full Dashboard</a>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">Quality Log – May 2026</div></div>
+        <table>
+          <thead><tr><th>Date</th><th>Cow Fat%</th><th>Cow SNF%</th><th>Buffalo Fat%</th><th>Buffalo SNF%</th><th>Collection(L)</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>18 May</td><td>3.8%</td><td>8.4%</td><td>7.2%</td><td>9.1%</td><td>480 L</td><td><span class="badge bg">Pass ✓</span></td></tr>
+            <tr><td>17 May</td><td>3.7%</td><td>8.3%</td><td>7.1%</td><td>9.0%</td><td>475 L</td><td><span class="badge bg">Pass ✓</span></td></tr>
+            <tr><td>16 May</td><td>3.9%</td><td>8.5%</td><td>7.4%</td><td>9.2%</td><td>490 L</td><td><span class="badge bg">Pass ✓</span></td></tr>
+            <tr><td>15 May</td><td>3.6%</td><td>8.2%</td><td>6.9%</td><td>8.9%</td><td>468 L</td><td><span class="badge bo">Marginal</span></td></tr>
+            <tr><td>14 May</td><td>3.8%</td><td>8.4%</td><td>7.3%</td><td>9.1%</td><td>482 L</td><td><span class="badge bg">Pass ✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div id="page-reports" class="page">
+      <div class="page-hdr"><div><h2 class="page-title">Reports</h2><p class="page-sub">Business performance overview</p></div></div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px">
+        <div class="stat"><div class="stat-accent" style="background:var(--green)"></div><div class="stat-val">₹28.6L</div><div class="stat-label">Annual Revenue (2025–26)</div><div class="stat-change up">↑ 18% vs previous year</div></div>
+        <div class="stat"><div class="stat-accent" style="background:var(--gold)"></div><div class="stat-val">96.8%</div><div class="stat-label">On-Time Delivery Rate</div><div class="stat-change up">Top performer</div></div>
+        <div class="stat"><div class="stat-accent" style="background:var(--blue)"></div><div class="stat-val">4.7 ★</div><div class="stat-label">Customer Satisfaction</div><div class="stat-change up">142 reviews</div></div>
+        <div class="stat"><div class="stat-accent" style="background:var(--danger)"></div><div class="stat-val">2.1%</div><div class="stat-label">Complaint Rate</div><div class="stat-change up">↓ improved</div></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr"><div class="card-title">Monthly Revenue Trend (2026)</div></div>
+        <div class="card-body">
+          <div style="display:flex;align-items:flex-end;gap:12px;height:140px;padding-top:10px">
+            ${['Jan','Feb','Mar','Apr','May'].map((m,i)=>{const h=[72,78,85,82,90][i];return`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="background:var(--green);width:100%;height:${h}%;border-radius:6px 6px 0 0;opacity:${i===4?1:0.6}"></div><div style="font-size:11px;color:var(--text-muted)">${m}</div></div>`;}).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRANCHES -->
+    <div id="page-branches" class="page">
+      <div class="page-hdr"><div><h2 class="page-title">Branches & Stores</h2></div><button class="btn-green" onclick="showToast('Branch added!')">+ Add Branch</button></div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+        <div class="card"><div class="card-hdr"><div class="card-title">🏠 Kasarshirambe – HQ</div><span class="badge bg">Main Center</span></div><div class="card-body"><p style="font-size:13px;color:var(--text-muted);line-height:1.6">Kasarshirambe Village, Karad Taluka, Satara District – 415110<br><br>⏰ 5:00 AM – 10:00 AM &amp; 4:00 PM – 8:00 PM<br>📞 +91 98765 43210<br>👥 Collection center + retail + admin</p></div></div>
+        <div class="card"><div class="card-hdr"><div class="card-title">🏪 Karad City Store</div><span class="badge bb">Retail</span></div><div class="card-body"><p style="font-size:13px;color:var(--text-muted);line-height:1.6">Main Road, Karad, Satara – 415110<br><br>⏰ 6:00 AM – 9:00 PM daily<br>📞 +91 87654 32109<br>👥 Walk-in sales only</p></div></div>
+        <div class="card" style="border-style:dashed"><div class="card-hdr"><div class="card-title">📍 Satara City</div><span class="badge bo">Planned 2026</span></div><div class="card-body"><p style="font-size:13px;color:var(--text-muted)">New branch planned for Satara city. Site selection in progress.</p><button class="btn-green" style="margin-top:12px;font-size:12px;padding:7px 14px" onclick="showToast('Branch details saved!')">Add Details</button></div></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const customers=[
+  {name:'Patil Family',initials:'PF',mobile:'+91 98765 43210',addr:'House 12, Main Rd, Kasarshirambe',product:'Cow Milk 1000ml',since:'Jun 2024',status:'Active'},
+  {name:'Sharma House',initials:'SH',mobile:'+91 87654 32109',addr:'Near Temple, Karad',product:'Buffalo Milk 500ml',since:'Jan 2025',status:'Active'},
+  {name:'Desai Family',initials:'DF',mobile:'+91 76543 21098',addr:'Block 4, Karad City',product:'Cow Milk 500ml',since:'Mar 2024',status:'Active'},
+  {name:'Joshi Niwas',initials:'JN',mobile:'+91 65432 10987',addr:'Old Market, Kasarshirambe',product:'Both 1000ml',since:'Jun 2022',status:'Paused'},
+  {name:'Kulkarni Home',initials:'KH',mobile:'+91 54321 09876',addr:'Near School, Karad',product:'Cow Milk 1000ml',since:'Aug 2024',status:'Active'},
+];
+
+const deliveryTiles=[
+  {name:'Patil Family',addr:'House 12, Main Rd',product:'Cow 1000ml',status:'done',time:'6:14 AM'},
+  {name:'Sharma House',addr:'Near Temple, Karad',product:'Buffalo 500ml',status:'done',time:'6:22 AM'},
+  {name:'Desai Family',addr:'Block 4, Karad',product:'Cow 500ml',status:'pending',time:'—'},
+  {name:'Joshi Niwas',addr:'Old Market',product:'Both 1000ml',status:'done',time:'6:08 AM'},
+  {name:'Kulkarni Home',addr:'Near School',product:'Cow 1000ml',status:'missed',time:'—'},
+  {name:'More Family',addr:'Station Rd, Karad',product:'Cow 1000ml',status:'done',time:'6:31 AM'},
+];
+
+function renderTodayGrid(){
+  document.getElementById('todayGrid').innerHTML=deliveryTiles.map(t=>`
+    <div class="delivery-tile ${t.status}">
+      <div class="tile-name">${t.name}</div>
+      <div class="tile-addr">${t.addr}</div>
+      <div class="tile-product">${t.product}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+        <div class="tile-time">${t.status==='done'?'✓ '+t.time:t.status==='missed'?'✗ Missed':'⏳ Pending'}</div>
+        ${t.status!=='done'?`<button class="btn-green" style="font-size:11px;padding:4px 10px" onclick="showToast('Marked as delivered ✓')">Mark Done</button>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function renderCustomers(list){
+  document.getElementById('customerList').innerHTML=(list||customers).map(c=>`
+    <div class="customer-card">
+      <div class="cust-avatar">${c.initials}</div>
+      <div>
+        <div class="cust-name">${c.name}</div>
+        <div class="cust-sub">${c.mobile} · ${c.product} · Since ${c.since} · ${c.addr}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="badge ${c.status==='Active'?'bg':'bo'}">${c.status}</span>
+        <div class="cust-actions">
+          <div class="icon-btn" title="View" onclick="showToast('Viewing '+c.name)">👁</div>
+          <div class="icon-btn" title="Edit" onclick="showToast('Editing '+c.name)">✏️</div>
+          <div class="icon-btn" title="WhatsApp" onclick="showToast('Opening WhatsApp for '+c.name)">💬</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterCustomers(q){
+  const filtered=customers.filter(c=>c.name.toLowerCase().includes(q.toLowerCase())||c.mobile.includes(q)||c.addr.toLowerCase().includes(q.toLowerCase()));
+  renderCustomers(filtered);
+}
+
+function renderSubTable(){
+  document.getElementById('subTable').innerHTML=customers.map(c=>`<tr><td><b>${c.name}</b></td><td>${c.product.replace(/\d+ml/,'').trim()}</td><td>${c.product.match(/\d+ml/)?.[0]||'1000ml'}</td><td>1 Pouch</td><td>${c.since}</td><td>₹1,800</td><td><span class="badge ${c.status==='Active'?'bg':'bo'}">${c.status}</span></td><td><button class="btn-green" style="padding:4px 10px;font-size:11px" onclick="showToast('Subscription updated ✓')">Edit</button></td></tr>`).join('');
+}
+
+function renderBillingTable(){
+  document.getElementById('billingTable').innerHTML=customers.map((c,i)=>`<tr><td><b>${c.name}</b><br><span style="font-size:11px;color:var(--text-muted)">${c.mobile}</span></td><td>${[28,30,28,27,29][i]}</td><td>${c.product}</td><td>₹${[1680,900,1680,3600,1800][i]}</td><td>${i%3===0?'Cash':'UPI'}</td><td><span class="badge ${i===1||i===3?'bg':'bo'}">${i===1||i===3?'Paid':'Pending'}</span></td><td><button class="btn-green" style="padding:4px 10px;font-size:11px" onclick="showToast('Bill sent via WhatsApp ✓')">Send Bill</button></td></tr>`).join('');
+}
+
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(el) el.classList.add('active');
+  if(id==='today') renderTodayGrid();
+  if(id==='customers') renderCustomers();
+  if(id==='subscriptions') renderSubTable();
+  if(id==='billing') renderBillingTable();
+}
+
+function showModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+renderTodayGrid();renderCustomers();renderSubTable();renderBillingTable();
+</script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Milk Quality Dashboard – Niraj Milk</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cream:#FDF8F0;--white:#fff;--green:#2D5A27;--green-light:#4A8C42;
+  --green-pale:#EEF5EC;--gold:#C9973A;--gold-light:#F5E6C8;
+  --text:#1A1A1A;--text-muted:#666;--border:#E8E0D0;
+  --danger:#C0392B;--danger-light:#FDECEA;--blue:#1A5276;
+}
+body{font-family:'DM Sans',sans-serif;background:#0F1E0D;color:white;min-height:100vh}
+h1,h2,h3{font-family:'Playfair Display',serif}
+
+/* HEADER */
+header{background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.08);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:60px}
+.hdr-logo{display:flex;align-items:center;gap:12px}
+.logo-dot{width:10px;height:10px;background:#4ADE80;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(1.3)}}
+.hdr-title{font-family:'Playfair Display',serif;font-size:18px;color:white}
+.hdr-sub{font-size:11px;color:rgba(255,255,255,0.5);margin-top:1px}
+.hdr-right{display:flex;align-items:center;gap:16px}
+.live-badge{display:flex;align-items:center;gap:6px;background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.3);color:#4ADE80;font-size:12px;padding:5px 12px;border-radius:20px}
+.live-dot{width:6px;height:6px;background:#4ADE80;border-radius:50%;animation:pulse 1.5s infinite}
+.hdr-time{font-size:13px;color:rgba(255,255,255,0.6)}
+.back-btn{color:rgba(255,255,255,0.6);font-size:12px;text-decoration:none;background:rgba(255,255,255,0.08);padding:6px 12px;border-radius:8px;transition:all 0.2s}
+.back-btn:hover{color:white;background:rgba(255,255,255,0.15)}
+
+/* LAYOUT */
+.main{padding:28px 32px}
+
+/* GRADE CARDS */
+.grade-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.grade-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:20px;position:relative;overflow:hidden}
+.grade-card.excellent{border-color:rgba(74,222,128,0.4);background:rgba(74,222,128,0.06)}
+.grade-card.good{border-color:rgba(251,191,36,0.4);background:rgba(251,191,36,0.06)}
+.grade-card.marginal{border-color:rgba(251,146,60,0.4);background:rgba(251,146,60,0.06)}
+.grade-card.fail{border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.06)}
+.grade-label{font-size:11px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px}
+.grade-val{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;margin-bottom:4px}
+.grade-val.green{color:#4ADE80}.grade-val.gold{color:#FBBF24}.grade-val.orange{color:#FB923C}.grade-val.red{color:#EF4444}
+.grade-name{font-size:13px;color:rgba(255,255,255,0.7);margin-bottom:6px}
+.grade-badge{display:inline-block;padding:3px 10px;border-radius:8px;font-size:11px;font-weight:600}
+.gb-excellent{background:rgba(74,222,128,0.15);color:#4ADE80}
+.gb-good{background:rgba(251,191,36,0.15);color:#FBBF24}
+.gb-marginal{background:rgba(251,146,60,0.15);color:#FB923C}
+.grade-sub{font-size:11px;color:rgba(255,255,255,0.4);margin-top:4px}
+.grade-glow{position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;filter:blur(30px);opacity:0.3}
+.glow-green{background:#4ADE80}.glow-gold{background:#FBBF24}.glow-orange{background:#FB923C}
+
+/* GRID */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:20px}
+
+/* PANEL */
+.panel{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;overflow:hidden}
+.panel-hdr{padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between}
+.panel-title{font-size:14px;font-weight:600;color:white}
+.panel-sub{font-size:12px;color:rgba(255,255,255,0.4)}
+.panel-body{padding:20px}
+
+/* GAUGE */
+.gauge-wrap{position:relative;width:140px;height:80px;margin:0 auto 12px}
+.gauge-wrap svg{width:140px;height:80px}
+.gauge-val{position:absolute;bottom:0;left:50%;transform:translateX(-50%);text-align:center}
+.gauge-num{font-family:'Playfair Display',serif;font-size:22px;font-weight:700}
+.gauge-unit{font-size:10px;color:rgba(255,255,255,0.5);display:block;margin-top:-2px}
+
+/* PARAMETER TABLE */
+.param-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.param-row:last-child{border-bottom:none}
+.param-name{font-size:13px;color:rgba(255,255,255,0.7)}
+.param-val{font-size:14px;font-weight:600;color:white}
+.param-bar{height:4px;border-radius:2px;margin-top:4px;background:rgba(255,255,255,0.1)}
+.param-fill{height:100%;border-radius:2px;transition:width 1s ease}
+
+/* COLLECTION TABLE */
+table.dark{width:100%;border-collapse:collapse;font-size:13px}
+table.dark th{text-align:left;padding:10px 14px;color:rgba(255,255,255,0.4);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02)}
+table.dark td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.85)}
+table.dark tr:last-child td{border-bottom:none}
+table.dark tr:hover td{background:rgba(255,255,255,0.03)}
+.chip{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:500}
+.chip-green{background:rgba(74,222,128,0.15);color:#4ADE80}
+.chip-gold{background:rgba(251,191,36,0.15);color:#FBBF24}
+.chip-red{background:rgba(239,68,68,0.15);color:#EF4444}
+
+/* FARMER COLLECTION */
+.farmer-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.farmer-row:last-child{border-bottom:none}
+.farmer-info{display:flex;align-items:center;gap:10px}
+.farmer-av{width:32px;height:32px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:white}
+.farmer-name{font-size:13px;color:white;font-weight:500}
+.farmer-loc{font-size:11px;color:rgba(255,255,255,0.4)}
+.farmer-litres{font-size:14px;font-weight:600;color:#4ADE80}
+.farmer-bar{width:80px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden}
+.farmer-bar-fill{height:100%;background:#4ADE80;border-radius:2px}
+
+/* TOGGLE */
+.toggle-wrap{display:flex;gap:6px;background:rgba(255,255,255,0.06);border-radius:8px;padding:3px}
+.toggle-btn{padding:5px 14px;border-radius:6px;border:none;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,0.6);background:transparent;transition:all 0.2s}
+.toggle-btn.active{background:var(--green);color:white}
+
+/* ADULTERATION */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.test-item{background:rgba(255,255,255,0.04);border-radius:10px;padding:14px;text-align:center}
+.test-icon{font-size:22px;margin-bottom:6px}
+.test-name{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:4px}
+.test-result{font-size:13px;font-weight:600}
+.result-pass{color:#4ADE80}.result-fail{color:#EF4444}
+
+/* MARQUEE */
+.marquee-wrap{background:rgba(74,222,128,0.08);border-bottom:1px solid rgba(74,222,128,0.15);padding:8px 0;overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-block;animation:marquee 30s linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{display:inline-block;margin:0 32px;font-size:12px;color:rgba(255,255,255,0.7)}
+.marquee-item span{color:#4ADE80;font-weight:600;margin-left:4px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr-logo">
+    <div class="logo-dot"></div>
+    <div>
+      <div class="hdr-title">Niraj Milk – Quality Dashboard</div>
+      <div class="hdr-sub">Kasarshirambe Collection Center · Live Readings</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="live-badge"><div class="live-dot"></div> Live</div>
+    <div class="hdr-time" id="liveTime">18 May 2026 · 06:30 AM</div>
+    <a href="index.html" class="back-btn">← Main Website</a>
+  </div>
+</header>
+
+<!-- MARQUEE TICKER -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">🐄 Cow Milk Fat<span>3.8%</span></span>
+    <span class="marquee-item">🐄 Cow Milk SNF<span>8.4%</span></span>
+    <span class="marquee-item">🐃 Buffalo Milk Fat<span>7.2%</span></span>
+    <span class="marquee-item">🐃 Buffalo Milk SNF<span>9.1%</span></span>
+    <span class="marquee-item">📦 Total Collection Today<span>480 L</span></span>
+    <span class="marquee-item">✅ Adulteration Tests<span>ALL PASS</span></span>
+    <span class="marquee-item">🌡 Collection Temp<span>4°C</span></span>
+    <span class="marquee-item">👨‍🌾 Farmers Today<span>32</span></span>
+    <span class="marquee-item">🐄 Cow Milk Fat<span>3.8%</span></span>
+    <span class="marquee-item">🐄 Cow Milk SNF<span>8.4%</span></span>
+    <span class="marquee-item">🐃 Buffalo Milk Fat<span>7.2%</span></span>
+    <span class="marquee-item">🐃 Buffalo Milk SNF<span>9.1%</span></span>
+    <span class="marquee-item">📦 Total Collection Today<span>480 L</span></span>
+    <span class="marquee-item">✅ Adulteration Tests<span>ALL PASS</span></span>
+    <span class="marquee-item">🌡 Collection Temp<span>4°C</span></span>
+    <span class="marquee-item">👨‍🌾 Farmers Today<span>32</span></span>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- GRADE CARDS -->
+  <div class="grade-row">
+    <div class="grade-card excellent">
+      <div class="grade-glow glow-green"></div>
+      <div class="grade-label">Cow Milk Fat %</div>
+      <div class="grade-val green" id="cowFat">3.8%</div>
+      <div class="grade-name">🐄 Cow Milk</div>
+      <div class="grade-badge gb-excellent">Excellent ✓</div>
+      <div class="grade-sub">Standard: min 3.5%</div>
+    </div>
+    <div class="grade-card excellent">
+      <div class="grade-glow glow-green"></div>
+      <div class="grade-label">Cow Milk SNF %</div>
+      <div class="grade-val green" id="cowSNF">8.4%</div>
+      <div class="grade-name">🐄 Solids Non-Fat</div>
+      <div class="grade-badge gb-excellent">Pass ✓</div>
+      <div class="grade-sub">Standard: min 8.0%</div>
+    </div>
+    <div class="grade-card good">
+      <div class="grade-glow glow-gold"></div>
+      <div class="grade-label">Buffalo Milk Fat %</div>
+      <div class="grade-val gold" id="bufFat">7.2%</div>
+      <div class="grade-name">🐃 Buffalo Milk</div>
+      <div class="grade-badge gb-excellent">Excellent ✓</div>
+      <div class="grade-sub">Standard: min 6.0%</div>
+    </div>
+    <div class="grade-card excellent">
+      <div class="grade-glow glow-green"></div>
+      <div class="grade-label">Buffalo SNF %</div>
+      <div class="grade-val green" id="bufSNF">9.1%</div>
+      <div class="grade-name">🐃 Solids Non-Fat</div>
+      <div class="grade-badge gb-excellent">Pass ✓</div>
+      <div class="grade-sub">Standard: min 9.0%</div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+
+    <!-- COW MILK DETAIL -->
+    <div class="panel">
+      <div class="panel-hdr">
+        <div class="panel-title">🐄 Cow Milk Parameters</div>
+        <div class="panel-sub">Today's batch</div>
+      </div>
+      <div class="panel-body">
+        <div class="param-row"><div><div class="param-name">Fat Content</div><div class="param-bar"><div class="param-fill" style="width:76%;background:#4ADE80"></div></div></div><div class="param-val" style="color:#4ADE80">3.8%</div></div>
+        <div class="param-row"><div><div class="param-name">SNF (Solids Non-Fat)</div><div class="param-bar"><div class="param-fill" style="width:84%;background:#4ADE80"></div></div></div><div class="param-val" style="color:#4ADE80">8.4%</div></div>
+        <div class="param-row"><div><div class="param-name">Total Solids</div><div class="param-bar"><div class="param-fill" style="width:88%;background:#4ADE80"></div></div></div><div class="param-val" style="color:#4ADE80">12.2%</div></div>
+        <div class="param-row"><div><div class="param-name">Density (g/ml)</div><div class="param-bar"><div class="param-fill" style="width:70%;background:#FBBF24"></div></div></div><div class="param-val" style="color:#FBBF24">1.028</div></div>
+        <div class="param-row"><div><div class="param-name">Temperature (°C)</div><div class="param-bar"><div class="param-fill" style="width:20%;background:#4ADE80"></div></div></div><div class="param-val" style="color:#4ADE80">4°C</div></div>
+        <div class="param-row"><div><div class="param-name">Lactometer Reading</div><div class="param-bar"><div class="param-fill" style="width:65%;background:#4ADE80"></div></div></div><div class="param-val" style="color:#4ADE80">28 LR</div></div>
+      </div>
+    </div>
+
+    <!-- BUFFALO MILK DETAIL -->
+    <div class="panel">
+      <div class="panel-hdr">
+        <div class="panel-title">🐃 Buffalo Milk Parameters</div>
+        <div class="panel-sub">Today's batch</div>
+      </div>
+      <div class="panel-body">
+        <div class="param-row"><div><div class="param-name">Fat Content</div><div class="param-bar"><div class="param-fill" style="width:90%;background:#FBBF24"></div></div></div><div class="param-val" style="color:#FBBF24">7.2%</div></div>
+        <div class="param-row"><div><div class="param-name">SNF (Solids Non-Fat)</div><div class="param-bar"><div class="param-fill" style="width:91%;background:#4ADE80"></div></div></div><div class="param-val" style="color:#4ADE80">9.1%</div></div>
+        <div class="param-row"><div><div class="param-name">Total Solids</div><div class="param-bar"><div class="param-fill" style="width:95%;background:#4ADE80"></div></div></div><div class="param-val" style="color:#4ADE80">16.3%</div></div>
+        <div class="param-row"><div><div class="param-name">Density (g/ml)</div><div class="param-bar"><div class="param-fill" style="width:75%;background:#4ADE80"></div></div></div><div class="param-val" style="color:#4ADE80">1.032</div></div>
+        <div class="param-row"><div><div class="param-name">Temperature (°C)</div><div class="param-bar"><div class="param-fill" style="width:20%;background:#4ADE80"></div></div></div><div class="param-val" style="color:#4ADE80">4°C</div></div>
+        <div class="param-row"><div><div class="param-name">Lactometer Reading</div><div class="param-bar"><div class="param-fill" style="width:72%;background:#4ADE80"></div></div></div><div class="param-val" style="color:#4ADE80">32 LR</div></div>
+      </div>
+    </div>
+
+    <!-- ADULTERATION TESTS -->
+    <div class="panel">
+      <div class="panel-hdr">
+        <div class="panel-title">🔬 Adulteration Tests</div>
+        <div><span class="chip chip-green">All Clear ✓</span></div>
+      </div>
+      <div class="panel-body">
+        <div class="test-grid">
+          <div class="test-item"><div class="test-icon">💧</div><div class="test-name">Water Added</div><div class="test-result result-pass">NOT DETECTED</div></div>
+          <div class="test-item"><div class="test-icon">🧂</div><div class="test-name">Starch Test</div><div class="test-result result-pass">NEGATIVE</div></div>
+          <div class="test-item"><div class="test-icon">🫧</div><div class="test-name">Detergent</div><div class="test-result result-pass">NEGATIVE</div></div>
+          <div class="test-item"><div class="test-icon">⚗️</div><div class="test-name">Urea</div><div class="test-result result-pass">NEGATIVE</div></div>
+          <div class="test-item"><div class="test-icon">🧪</div><div class="test-name">Formalin</div><div class="test-result result-pass">NEGATIVE</div></div>
+          <div class="test-item"><div class="test-icon">🔋</div><div class="test-name">Glucose</div><div class="test-result result-pass">NEGATIVE</div></div>
+        </div>
+        <div style="margin-top:16px;padding:10px;background:rgba(74,222,128,0.08);border-radius:8px;border:1px solid rgba(74,222,128,0.2);text-align:center">
+          <div style="font-size:13px;color:#4ADE80;font-weight:600">✓ No Adulteration Detected</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px">Tested at 5:30 AM today</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+
+    <!-- CHART -->
+    <div class="panel">
+      <div class="panel-hdr">
+        <div class="panel-title">📈 7-Day Quality Trend</div>
+        <div class="toggle-wrap">
+          <button class="toggle-btn active" onclick="switchChart('fat',this)">Fat %</button>
+          <button class="toggle-btn" onclick="switchChart('snf',this)">SNF %</button>
+          <button class="toggle-btn" onclick="switchChart('vol',this)">Volume</button>
+        </div>
+      </div>
+      <div class="panel-body" style="height:240px">
+        <canvas id="qualityChart"></canvas>
+      </div>
+    </div>
+
+    <!-- FARMER COLLECTION -->
+    <div class="panel">
+      <div class="panel-hdr">
+        <div class="panel-title">👨‍🌾 Today's Farmer Collection</div>
+        <div class="panel-sub">32 farmers · 480 L total</div>
+      </div>
+      <div class="panel-body">
+        <div id="farmerList"></div>
+        <div style="text-align:center;margin-top:12px">
+          <div style="font-size:11px;color:rgba(255,255,255,0.4)">+ 27 more farmers · View full list in owner dashboard</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- HISTORY TABLE -->
+  <div class="panel" style="margin-bottom:24px">
+    <div class="panel-hdr">
+      <div class="panel-title">📋 Daily Quality Log – May 2026</div>
+      <div class="panel-sub">Publicly visible for transparency</div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="dark">
+        <thead><tr><th>Date</th><th>Cow Fat%</th><th>Cow SNF%</th><th>Buffalo Fat%</th><th>Buffalo SNF%</th><th>Total Vol.</th><th>Farmers</th><th>Adulteration</th><th>Grade</th></tr></thead>
+        <tbody>
+          <tr><td>18 May</td><td>3.8%</td><td>8.4%</td><td>7.2%</td><td>9.1%</td><td>480 L</td><td>32</td><td><span class="chip chip-green">All Clear</span></td><td><span class="chip chip-green">A+</span></td></tr>
+          <tr><td>17 May</td><td>3.7%</td><td>8.3%</td><td>7.1%</td><td>9.0%</td><td>475 L</td><td>31</td><td><span class="chip chip-green">All Clear</span></td><td><span class="chip chip-green">A+</span></td></tr>
+          <tr><td>16 May</td><td>3.9%</td><td>8.5%</td><td>7.4%</td><td>9.2%</td><td>490 L</td><td>33</td><td><span class="chip chip-green">All Clear</span></td><td><span class="chip chip-green">A+</span></td></tr>
+          <tr><td>15 May</td><td>3.6%</td><td>8.2%</td><td>6.9%</td><td>8.9%</td><td>468 L</td><td>30</td><td><span class="chip chip-green">All Clear</span></td><td><span class="chip chip-gold">A</span></td></tr>
+          <tr><td>14 May</td><td>3.8%</td><td>8.4%</td><td>7.3%</td><td>9.1%</td><td>482 L</td><td>32</td><td><span class="chip chip-green">All Clear</span></td><td><span class="chip chip-green">A+</span></td></tr>
+          <tr><td>13 May</td><td>3.7%</td><td>8.3%</td><td>7.0%</td><td>9.0%</td><td>471 L</td><td>31</td><td><span class="chip chip-green">All Clear</span></td><td><span class="chip chip-green">A+</span></td></tr>
+          <tr><td>12 May</td><td>3.8%</td><td>8.4%</td><td>7.2%</td><td>9.1%</td><td>479 L</td><td>32</td><td><span class="chip chip-green">All Clear</span></td><td><span class="chip chip-green">A+</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const farmers=[
+  {name:'Ramesh Patil',loc:'Kasarshirambe',litres:28,pct:93},
+  {name:'Suresh Jadhav',loc:'Masur Village',litres:22,pct:73},
+  {name:'Lata Shinde',loc:'Koregaon',litres:18,pct:60},
+  {name:'Ganesh More',loc:'Kasarshirambe',litres:15,pct:50},
+  {name:'Sunita Kulkarni',loc:'Vaduj',litres:12,pct:40},
+];
+
+document.getElementById('farmerList').innerHTML=farmers.map(f=>`
+  <div class="farmer-row">
+    <div class="farmer-info">
+      <div class="farmer-av">${f.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+      <div><div class="farmer-name">${f.name}</div><div class="farmer-loc">${f.loc}</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="farmer-bar"><div class="farmer-bar-fill" style="width:${f.pct}%"></div></div>
+      <div class="farmer-litres">${f.litres} L</div>
+    </div>
+  </div>`).join('');
+
+const labels=['12 May','13 May','14 May','15 May','16 May','17 May','18 May'];
+const datasets={
+  fat:{cow:[3.7,3.8,3.8,3.6,3.9,3.7,3.8],buf:[7.1,7.0,7.3,6.9,7.4,7.1,7.2]},
+  snf:{cow:[8.3,8.3,8.4,8.2,8.5,8.3,8.4],buf:[9.0,9.0,9.1,8.9,9.2,9.0,9.1]},
+  vol:{cow:[285,282,289,278,294,284,288],buf:[186,189,193,190,196,191,192]},
+};
+
+let myChart;
+function buildChart(key){
+  const ctx=document.getElementById('qualityChart').getContext('2d');
+  if(myChart) myChart.destroy();
+  const d=datasets[key];
+  const label1=key==='vol'?'Cow Milk (L)':'Cow Milk';
+  const label2=key==='vol'?'Buffalo Milk (L)':'Buffalo Milk';
+  myChart=new Chart(ctx,{
+    type:'line',
+    data:{
+      labels,
+      datasets:[
+        {label:label1,data:d.cow,borderColor:'#4ADE80',backgroundColor:'rgba(74,222,128,0.1)',borderWidth:2,tension:0.4,pointBackgroundColor:'#4ADE80',pointRadius:4,fill:true},
+        {label:label2,data:d.buf,borderColor:'#FBBF24',backgroundColor:'rgba(251,191,36,0.08)',borderWidth:2,tension:0.4,pointBackgroundColor:'#FBBF24',pointRadius:4,fill:true},
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{color:'rgba(255,255,255,0.6)',font:{family:'DM Sans',size:12}}}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'rgba(255,255,255,0.5)',font:{size:11}}},
+        y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'rgba(255,255,255,0.5)',font:{size:11}}}
+      }
+    }
+  });
+}
+
+function switchChart(key,btn){
+  document.querySelectorAll('.toggle-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  buildChart(key);
+}
+
+buildChart('fat');
+
+function updateTime(){
+  const now=new Date();
+  const opts={day:'numeric',month:'short',year:'numeric'};
+  const d=now.toLocaleDateString('en-IN',opts);
+  const t=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('liveTime').textContent=`${d} · ${t}`;
+}
+updateTime();setInterval(updateTime,30000);
+
+function jitter(){
+  const cf=(3.6+Math.random()*0.4).toFixed(1)+'%';
+  const cs=(8.2+Math.random()*0.4).toFixed(1)+'%';
+  const bf=(7.0+Math.random()*0.4).toFixed(1)+'%';
+  const bs=(8.9+Math.random()*0.3).toFixed(1)+'%';
+  document.getElementById('cowFat').textContent=cf;
+  document.getElementById('cowSNF').textContent=cs;
+  document.getElementById('bufFat').textContent=bf;
+  document.getElementById('bufSNF').textContent=bs;
+}
+setInterval(jitter,8000);
+</script>
+</body>
+</html>
